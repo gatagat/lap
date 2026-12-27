@@ -266,7 +266,8 @@ def get_cost(n, cc, ii, kk, x0):
         if kj is None:
             return np.inf
         kj = ii[i] + kj
-        ret += cc[kj]
+        value = cc[kj]
+        ret += value.item() if isinstance(value, np.generic) else value
     return ret
 
 
