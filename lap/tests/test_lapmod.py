@@ -14,6 +14,21 @@ from .test_utils import (
 )
 
 
+@mark.parametrize('dtype,low,high', [
+    (np.int8, 100, 101),
+    (np.uint8, 200, 201),
+    (np.int16, 20000, 20001),
+    (np.uint16, 40000, 40001),
+])
+@mark.parametrize('fast', [True, False])
+def test_integer_cost_accumulation(dtype, low, high, fast):
+    cost = np.array([[low, high], [high, low]], dtype=dtype)
+    opt, x, y = lapmod(*sparse_from_dense(cost), fast=fast)
+    assert opt == 2 * low
+    assert np.array_equal(x, [0, 1])
+    assert np.array_equal(y, [0, 1])
+
+
 @mark.parametrize('cost,expected', [
     (np.array([[1000, 2, 11, 10, 8, 7, 6, 5],
                [6, 1000, 1, 8, 8, 4, 6, 7],
